@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restoranda joy bron qilish</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🍽️ Milliy Taomlar Restorani</h1>
+        <p>O‘zingizga qulay stolni tanlang va onlayn bron qiling</p>
+    </header>
+
+    <main>
+        <section class="legend">
+            <span class="badge free">🟢 Bo‘sh stol</span>
+            <span class="badge booked">🔴 Band qilingan</span>
+        </section>
+<div class="filter-bar">
+    <button type="button" class="filter-btn active" data-filter="all">Barchasi</button>
+    <button type="button" class="filter-btn" data-filter="available">Bo‘sh stollar</button>
+    <button type="button" class="filter-btn" data-filter="booked">Band stollar</button>
+</div>
+        <section id="tables-container" class="tables-grid">
+            <!-- 6 ta stol JavaScript orqali shu yerga chiqadi -->
+        </section>
+    </main>
+    <div id="booking-modal" class="modal hidden">
+        <div class="modal-content">
+            <span id="close-modal" class="close-btn">&times;</span>
+            <h2 id="modal-title">Stolni bron qilish</h2>
+            <form id="booking-form">
+                <input type="hidden" id="table-id">
+
+                <label for="guest-name">Ismingiz:</label>
+                <input type="text" id="guest-name" placeholder="Masalan: Jasur" required>
+
+                <label for="guest-phone">Telefon raqamingiz:</label>
+                <input type="tel" id="guest-phone" placeholder="+998 90 123 45 67" required>
+
+                <label for="guest-time">Kelish vaqti:</label>
+                <input type="time" id="guest-time" required>
+
+                <label for="guest-count">Mehmonlar soni:</label>
+                <input type="number" id="guest-count" min="1" max="12" value="2" required>
+
+                <button type="submit" class="submit-btn">Bron qilish</button>
+            </form>
+            <p id="booking-message" class="message"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

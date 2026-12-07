@@ -1,0 +1,60 @@
+[
+  {
+    "id": 1,
+    "name": "Stol №1",
+    "seats": 2,
+    "zone": "Deraza oldi",
+    "booked": false,
+    "booking": null
+  },
+  {
+    "id": 2,
+    "name": "Stol №2",
+    "seats": 4,
+    "zone": "Zal markazi",
+    "booked": true,
+    "booking": {
+      "name": "Mirmuhsin",
+      "phone": "+998957422508",
+      "time": "12:00",
+      "count": 6
+    }
+  },
+  {
+    "id": 3,
+    "name": "Stol №3",
+    "seats": 4,
+    "zone": "Zal markazi",
+    "booked": true,
+    "booking": {
+      "name": "javohir",
+      "phone": "+998772631755",
+      "time": "00:59",
+      "count": 1
+    }
+  },
+  {
+    "id": 4,
+    "name": "Stol №4",
+    "seats": 6,
+    "zone": "Oilaviy burchak",
+    "booked": false,
+    "booking": null
+  },
+  {
+    "id": 5,
+    "name": "Stol №5",
+    "seats": 2,
+    "zone": "Deraza oldi",
+    "booked": false,
+    "booking": null
+  },
+  {
+    "id": 6,
+    "name": "Stol №6",
+    "seats": 8,
+    "zone": "VIP xona",
+    "booked": false,
+    "booking": null
+  }
+]
