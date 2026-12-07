@@ -468,3 +468,29 @@ h1, h2, .logo {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Ruxsora Payzullayeva — UI/UX: Fokus, bosish va bo'sh ro'yxat ko'rinishi */
+.table-card:focus-visible,
+.btn:focus-visible,
+.filter-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.table-card:active:not(.is-booked) {
+  transform: scale(0.985);
+}
+
+.reservations-list .hero__note {
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--surface-alt);
+}
+
+/* Ruxsora Payzullayeva — UI/UX: Bo'sh bronlar ro'yxati ko'rinishi */
+.reservations-list .hero__note {
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--surface-alt);
+}
