@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ziyofat — Restoranda stol bron qilish</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="#top" class="logo">Ziyofat<span>.</span></a>
+      <nav class="nav-links" aria-label="Asosiy menyu">
+        <a href="#tables">Stollar sxemasi</a>
+        <a href="#booking">Bron qilish</a>
+        <a href="#reservations">Bronlarim</a>
+      </nav>
+      <a href="#booking" class="btn btn--primary">Joy olish</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="eyebrow">Navbat kutmasdan qulay joy</p>
+          <h1>Restorandagi sevimli stolingizni oldindan bron qiling</h1>
+          <p class="hero__desc">
+            Sana, vaqt va mehmonlar sonini tanlang, zal sxemasidan qulay stolni belgilang hamda bir necha soniyada joyingizni band qiling.
+          </p>
+          <div class="hero__actions">
+            <a href="#tables" class="btn btn--primary">Stollarni ko‘rish</a>
+            <a href="#reservations" class="btn btn--ghost">Mening bronlarim</a>
+          </div>
+        </div>
+        <div class="hero__card">
+          <div class="status-legend">
+            <span class="badge badge--available">Bo‘sh</span>
+            <span class="badge badge--selected">Tanlangan</span>
+            <span class="badge badge--booked">Band</span>
+          </div>
+          <p class="hero__note">
+            Tanlangan sana va vaqt bo‘yicha stollar holati avtomatik yangilanadi.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tables" class="section">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow">Zal sxemasi</p>
+            <h2>Stolni tanlang</h2>
+          </div>
+          <div class="filter-group" id="zoneFilters">
+            <button type="button" class="filter-btn is-active" data-zone="all">Barchasi</button>
+            <button type="button" class="filter-btn" data-zone="Deraza oldi">Deraza oldi</button>
+            <button type="button" class="filter-btn" data-zone="Oilaviy zal">Oilaviy zal</button>
+            <button type="button" class="filter-btn" data-zone="VIP xona">VIP xona</button>
+          </div>
+        </div>
+        <div id="tablesGrid" class="tables-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="booking" class="section section--alt">
+      <div class="container booking-layout">
+        <div class="booking-panel">
+          <p class="eyebrow">Tezkor rasmiylashtirish</p>
+          <h2>Bron ma’lumotlari</h2>
+          <form id="bookingForm" class="booking-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bookingDate">Sana</label>
+                <input type="date" id="bookingDate" name="date" required />
+              </div>
+              <div class="form-group">
+                <label for="bookingTime">Vaqt</label>
+                <select id="bookingTime" name="time" required>
+                  <option value="12:00">12:00</option>
+                  <option value="14:00">14:00</option>
+                  <option value="16:30">16:30</option>
+                  <option value="18:30" selected>18:30</option>
+                  <option value="20:00">20:00</option>
+                  <option value="21:30">21:30</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="guestsCount">Mehmonlar soni</label>
+                <select id="guestsCount" name="guests" required>
+                  <option value="2">2 kishi</option>
+                  <option value="4" selected>4 kishi</option>
+                  <option value="6">6 kishi</option>
+                  <option value="8">8 kishi</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="selectedTableInput">Tanlangan stol</label>
+                <input type="text" id="selectedTableInput" name="table" placeholder="Sxemadan stol tanlang" readonly required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="guestName">Ismingiz</label>
+                <input type="text" id="guestName" name="name" placeholder="Masalan, Javohir" required />
+              </div>
+              <div class="form-group">
+                <label for="guestPhone">Telefon raqam</label>
+                <input type="tel" id="guestPhone" name="phone" placeholder="+998 90 123 45 67" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="guestNote">Qo‘shimcha izoh (ixtiyoriy)</label>
+              <input type="text" id="guestNote" name="note" placeholder="Tug‘ilgan kun, bolalar stuli va h.k." />
+            </div>
+
+            <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+            <p class="hero__note">Eslatma: avval sana, vaqt va mehmonlar sonini tanlang, so'ng sxemadan bo'sh stolni bosing.</p>
+            <button type="submit" class="btn btn--primary btn--full">Bronni tasdiqlash</button>
+          </form>
+        </div>
+
+        <aside id="reservations" class="reservations-panel">
+          <div class="reservations-panel__head">
+            <div>
+              <p class="eyebrow">Faol buyurtmalar</p>
+              <h2>Mening bronlarim</h2>
+            </div>
+            <button type="button" id="clearAllBtn" class="btn btn--text">Barchasini tozalash</button>
+          </div>
+          <div id="reservationsList" class="reservations-list"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p><strong>Ziyofat.</strong> — Restoranda stol bron qilish veb-ilova loyihasi</p>
+      <p class="footer__muted">Jamoaviy loyiha • HTML, CSS, JavaScript</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
