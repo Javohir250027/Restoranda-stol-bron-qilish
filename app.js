@@ -285,3 +285,9 @@ function init() {
 }
 
 init();
+
+
+// Erkinova Sevinch — Tekshiruv va ishonchlilik: kiritilgan matnni tozalash yordamchisi
+function sanitizeBookingInput(value) {
+  return String(value ?? "").trim();
+}
